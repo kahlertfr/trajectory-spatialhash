@@ -176,7 +176,7 @@ struct FPeriodicVolume
 	GENERATED_BODY()
 
 	/** Whether the dataset occupies a periodic volume */
-	UPROPERTY(BlueprintReadWrite, Category = "Spatial Hash")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spatial Hash")
 	bool bIsPeriodic;
 
 	/**
@@ -185,10 +185,11 @@ struct FPeriodicVolume
 	 *   - Non-zero vector: use these values as the periodic box size per axis.
 	 *     A zero component for a single axis disables periodicity on that axis.
 	 *   - Zero vector (default): the extent is inferred automatically from the
-	 *     bounding box stored inside the loaded hash tables.
+	 *     context dataset metadata by the query actor (or loaded hash bounds
+	 *     when using the manager directly).
 	 * This field is ignored when bIsPeriodic is false.
 	 */
-	UPROPERTY(BlueprintReadWrite, Category = "Spatial Hash")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spatial Hash", meta = (ClampMin = "0"))
 	FVector Extent;
 
 	FPeriodicVolume()
