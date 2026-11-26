@@ -212,7 +212,7 @@ public:
 	 * continuous even when they cross a periodic boundary.
 	 *
 	 * Set bIsPeriodic to true and leave Extent as ZeroVector to infer the box
-	 * size automatically from the loaded hash tables.
+	 * size automatically from the context dataset metadata.
 	 */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Query Settings")
 	FPeriodicVolume PeriodicVolume;

@@ -1359,8 +1359,9 @@ void ATrajectoryQueryNiagaraActor::StartPreparedQuery(
 {
 	// Apply the periodic volume setting from this actor to the manager so
 	// that all subsequent queries use the correct boundary conditions.
-	const FVector Extent = ActiveContextFilterMode == ETrajectoryContextFilterMode::AllContextTrajectories &&
-		PeriodicVolume.Extent.IsNearlyZero() ? ActiveContextExtent : PeriodicVolume.Extent;
+	// Hash bounds include padding and may vary between timesteps. They are not the
+	// physical simulation box; use dataset metadata in both acquisition modes.
+	const FVector Extent = PeriodicVolume.Extent.IsNearlyZero() ? ActiveContextExtent : PeriodicVolume.Extent;
 	Manager->SetPeriodicVolume(PeriodicVolume.bIsPeriodic, Extent);
 
 	// Cache the resolved extent so TransferResultsToNiagara can pass it to

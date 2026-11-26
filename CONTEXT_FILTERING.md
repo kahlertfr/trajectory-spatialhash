@@ -34,7 +34,8 @@ interval, but those samples are discarded before results are assembled.
 
 Distances, periodic image indices, velocity, display sampling, sample budgets,
 bounds, progressive uploads, and cancellation keep their existing behavior. If
-periodic extent is left at zero, all-context mode derives it from dataset metadata;
+periodic extent is left at zero, both modes derive it from dataset metadata,
+not padded per-timestep spatial-hash bounds;
 set the actual simulation box explicitly if metadata bounds do not represent it.
 Mode and exclusion are frozen for the running request; edits apply to the next run.
 
